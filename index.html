@@ -100,9 +100,16 @@ section.grey{background:var(--soft);border-top:1px solid var(--line);border-bott
 .kpi .v{font-size:26px;font-weight:700;color:var(--navy);line-height:1.2}
 .kpi .k{font-size:13px;color:var(--body)}
 .kpi .s{font-size:11.5px;color:var(--light)}
-.screenshot{margin:0}
-.screenshot a{display:block;border:1px solid #d1d5db;border-radius:6px;overflow:hidden;cursor:zoom-in}
-.screenshot figcaption{font-size:13px;color:var(--light);margin-top:10px}
+.screenshot{margin:0 -36px;background:#eef2f7;padding:0 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shot-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:16px 24px;background:#0f1f3d;color:#fff}
+.shot-label .co{font-size:17px;font-weight:700}
+.shot-label .dom{font-size:14px;font-weight:500;color:#9cc0ff}
+.shot-label .rep{font-size:13px;color:#c7d0e0;margin-left:auto}
+.screenshot a{display:block;cursor:zoom-in;background:#fff;border-bottom:1px solid var(--line)}
+.screenshot img{width:100%;height:auto;image-rendering:-webkit-optimize-contrast}
+.screenshot figcaption{font-size:13px;color:var(--light);margin:12px 24px 0}
+.aeo .screenshot{margin-top:0}
+.m-hint{display:none}
 .aeo{margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
 .aeo h4{font-size:19px;font-weight:600;color:var(--navy);margin-bottom:10px}
 .small-cases{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -167,9 +174,10 @@ footer{background:#0b172e;color:#9fb0cc;font-size:13px;padding:20px 0}
 footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 /* Image viewer */
-.viewer{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;cursor:zoom-out}
-.viewer.open{display:flex}
-.viewer img{max-height:100%;border-radius:4px}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;overflow:auto;padding:20px;z-index:50;cursor:zoom-out}
+.viewer.open{display:block}
+.viewer img{max-width:none;width:min(2600px,250vw);height:auto;margin:0 auto;border-radius:4px}
+@media(min-width:1600px){.viewer img{width:100%}}
 
 @media(max-width:980px){
   .hero .container{grid-template-columns:1fr}
@@ -192,6 +200,12 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
   section{padding:56px 0}
   .title h2,.contact h2{font-size:26px}
   .case{padding:22px 18px}
+  .screenshot{margin:0 -18px}
+  .shot-label{padding:12px 16px}
+  .shot-label .rep{margin-left:0;width:100%}
+  .screenshot a{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .screenshot img{width:1000px;max-width:none}
+  .m-hint{display:inline}
   .grid-4,.grid-3{grid-template-columns:1fr}
   .rank{padding:20px 14px}
   .contact dl{grid-template-columns:1fr;row-gap:2px}
@@ -276,13 +290,11 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
         <div class="kpi"><div class="v">272K+</div><div class="k">Total users</div><div class="s">GA4</div></div>
       </div>
       <figure class="screenshot">
-        <a href="assets/gsc-surgitronix.jpg" data-view>
-          <picture>
-            <source srcset="assets/gsc-surgitronix.webp" type="image/webp">
-            <img src="assets/gsc-surgitronix.jpg" width="2200" height="1161" loading="lazy" alt="Google Search Console performance report for surgitronix.com showing 200K clicks, 26.4M impressions, 0.8% CTR and 5.8 average position">
-          </picture>
+        <div class="shot-label"><span class="co">Surgitronix</span><span class="dom">surgitronix.com</span><span class="rep">Google Search Console · Performance report · Web search · Jul 2025 – Oct 2026</span></div>
+        <a href="assets/gsc-surgitronix-full.png" data-view>
+          <img src="assets/gsc-surgitronix-full.png" srcset="assets/gsc-surgitronix.webp 2400w, assets/gsc-surgitronix-full.png 4094w" sizes="(min-width:1240px) 1110px, 100vw" width="4094" height="2160" loading="lazy" alt="Google Search Console performance report for surgitronix.com showing 200K clicks, 26.4M impressions, 0.8% CTR and 5.8 average position">
         </a>
-        <figcaption>Google Search Console, surgitronix.com, web search, Jul 2025 to Oct 2026.</figcaption>
+        <figcaption>Original, unedited screenshot. <span class="m-hint">Swipe sideways to see the full report. </span>Tap or click to open at full resolution.</figcaption>
       </figure>
     </article>
 
@@ -302,13 +314,11 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
         <div class="kpi"><div class="v">604K+</div><div class="k">Total users</div><div class="s">GA4</div></div>
       </div>
       <figure class="screenshot">
-        <a href="assets/gsc-acheron-instruments.jpg" data-view>
-          <picture>
-            <source srcset="assets/gsc-acheron-instruments.webp" type="image/webp">
-            <img src="assets/gsc-acheron-instruments.jpg" width="2200" height="1133" loading="lazy" alt="Google Search Console performance report for acheron-instruments.com showing 311K clicks, 38.7M impressions, 0.8% CTR and 6.2 average position over 16 months">
-          </picture>
+        <div class="shot-label"><span class="co">Acheron Instruments</span><span class="dom">acheron-instruments.com</span><span class="rep">Google Search Console · Performance report · Web search · Last 16 months</span></div>
+        <a href="assets/gsc-acheron-instruments-full.png" data-view>
+          <img src="assets/gsc-acheron-instruments-full.png" srcset="assets/gsc-acheron-instruments.webp 2400w, assets/gsc-acheron-instruments-full.png 4092w" sizes="(min-width:1240px) 1110px, 100vw" width="4092" height="2108" loading="lazy" alt="Google Search Console performance report for acheron-instruments.com showing 311K clicks, 38.7M impressions, 0.8% CTR and 6.2 average position over 16 months">
         </a>
-        <figcaption>Google Search Console, acheron-instruments.com, web search, last 16 months.</figcaption>
+        <figcaption>Original, unedited screenshot. <span class="m-hint">Swipe sideways to see the full report. </span>Tap or click to open at full resolution.</figcaption>
       </figure>
 
       <div class="aeo">
@@ -321,13 +331,11 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
           <div class="kpi"><div class="v">100+</div><div class="k">Clicks a day at peak</div><div class="s">Search Console</div></div>
         </div>
         <figure class="screenshot">
-          <a href="assets/gsc-acheron-ai-features.jpg" data-view>
-            <picture>
-              <source srcset="assets/gsc-acheron-ai-features.webp" type="image/webp">
-              <img src="assets/gsc-acheron-ai-features.jpg" width="2200" height="1161" loading="lazy" alt="Google Search Console Generative AI features report for acheron-instruments.com showing 10.7K clicks, 965K impressions and 1.1% CTR over 3 months">
-            </picture>
+          <div class="shot-label"><span class="co">Acheron Instruments</span><span class="dom">acheron-instruments.com</span><span class="rep">Google Search Console · Generative AI features report · Aug 30 – Nov 29, 2026</span></div>
+          <a href="assets/gsc-acheron-ai-features-full.png" data-view>
+            <img src="assets/gsc-acheron-ai-features-full.png" srcset="assets/gsc-acheron-ai-features.webp 2400w, assets/gsc-acheron-ai-features-full.png 4096w" sizes="(min-width:1240px) 1110px, 100vw" width="4096" height="2162" loading="lazy" alt="Google Search Console Generative AI features report for acheron-instruments.com showing 10.7K clicks, 965K impressions and 1.1% CTR over 3 months">
           </a>
-          <figcaption>Google Search Console, Generative AI features report, acheron-instruments.com, Aug 30 to Nov 29, 2026.</figcaption>
+          <figcaption>Original, unedited screenshot. <span class="m-hint">Swipe sideways to see the full report. </span>Tap or click to open at full resolution.</figcaption>
         </figure>
       </div>
     </article>
